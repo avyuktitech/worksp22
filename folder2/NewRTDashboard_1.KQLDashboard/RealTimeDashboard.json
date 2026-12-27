@@ -1,0 +1,301 @@
+{
+  "schema_version": 93,
+  "flavor": "RTDashboard_Regular",
+  "tiles": [
+    {
+      "id": "f1e11084-4d06-4500-b13d-4392203ee68b",
+      "queryRef": {
+        "kind": "query",
+        "queryId": "99dcf004-0ec1-4a0b-92f4-dd1a3d087bff"
+      },
+      "title": "Stocks Table Preview",
+      "visualType": "table",
+      "pageId": "436f1fa4-5f13-418a-92a5-b66101eeed69",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 6,
+        "height": 6
+      },
+      "visualOptions": {
+        "table__enableRenderLinks": true,
+        "colorRulesDisabled": true,
+        "crossFilter": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "drillthrough": [],
+        "table__renderLinks": [],
+        "colorRules": []
+      }
+    },
+    {
+      "id": "583e7230-a344-4166-9772-6272e5ebf7a9",
+      "title": "Untitled",
+      "visualType": "kpi",
+      "pageId": "436f1fa4-5f13-418a-92a5-b66101eeed69",
+      "layout": {
+        "x": 6,
+        "y": 0,
+        "width": 11,
+        "height": 6
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "4844fcc6-4927-4dc1-845d-b496a1ebf0e0"
+      },
+      "visualOptions": {
+        "kpi__valueColumn": null,
+        "kpi__visualType": "gauge",
+        "kpi__minValue": 0,
+        "kpi__maxValue": 100,
+        "kpi__showMinMaxLabels": true,
+        "kpi__conditionalFormattingEnabled": true,
+        "kpi__valueFormat": {
+          "format": "automatic",
+          "maxDecimalPlaces": 2,
+          "showUnitLabel": true,
+          "unit": "%"
+        },
+        "kpi__referenceLines": {
+          "showLabels": false,
+          "lines": []
+        },
+        "kpi__styling": {
+          "arcAngle": 220,
+          "arcThickness": 0.3,
+          "capStyle": "rounded",
+          "gradientFill": false
+        },
+        "kpi__conditionalFormatting": {
+          "showBadges": false,
+          "showZoneMarks": true,
+          "zone1": {
+            "range": [
+              0,
+              33
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "OK"
+            }
+          },
+          "zone2": {
+            "range": [
+              33,
+              67
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Warning"
+            }
+          },
+          "zone3": {
+            "range": [
+              67,
+              100
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Danger"
+            }
+          }
+        },
+        "kpi__conditionalFormatting_V2": {
+          "showBadges": false,
+          "showZoneMarks": true,
+          "ranges": [
+            {
+              "range": [
+                0,
+                33
+              ],
+              "label": "OK",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                33,
+                67
+              ],
+              "label": "Warning",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                67,
+                100
+              ],
+              "label": "Danger",
+              "labelIcon": "recommended"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "566288f5-c011-46fb-896f-d2a8822c6612",
+      "title": "Untitled",
+      "visualType": "bar",
+      "pageId": "436f1fa4-5f13-418a-92a5-b66101eeed69",
+      "layout": {
+        "x": 0,
+        "y": 6,
+        "width": 11,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "6c0ee5d7-9f4f-4bbe-b706-c753d6cfd7bb"
+      },
+      "visualOptions": {
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "seriesColors": {},
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumnTitle": "",
+        "xColumn": null,
+        "yColumns": null,
+        "seriesColumns": null,
+        "xAxisScale": "linear",
+        "verticalLine": "",
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "forceAxisTicks": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "12c99976-a8b0-44b7-8b84-272187992339",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    },
+    {
+      "kind": "string",
+      "id": "8c1e9d66-0741-4d43-be01-3844dfc8e9e9",
+      "displayName": "Ticker",
+      "description": "Ticker",
+      "variableName": "_Ticker",
+      "selectionType": "scalar",
+      "includeAllOption": true,
+      "defaultValue": {
+        "kind": "query-result"
+      },
+      "dataSource": {
+        "kind": "query",
+        "columns": {
+          "value": "Ticker",
+          "label": "Ticker"
+        },
+        "queryRef": {
+          "kind": "query",
+          "queryId": "97eb1bd0-6b59-466f-8f42-45441f539df5"
+        },
+        "autoReset": true
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "0c54d49f-82a3-4506-ad9a-803ef363dbad",
+      "kind": "kusto-trident",
+      "clusterUri": "",
+      "databaseArtifactId": "7694025b-6790-45ea-9190-35c3ab4e2ec6",
+      "database": "ab4e2ec6-35c3-9190-45ea-67907694025b",
+      "workspace": "00000000-0000-0000-0000-000000000000",
+      "name": "eh_orders"
+    },
+    {
+      "kind": "kusto-trident",
+      "clusterUri": "",
+      "name": "eh_orders-2",
+      "databaseArtifactId": "7694025b-6790-45ea-9190-35c3ab4e2ec6",
+      "database": "ab4e2ec6-35c3-9190-45ea-67907694025b",
+      "workspace": "00000000-0000-0000-0000-000000000000",
+      "id": "97567393-60d4-4f2a-b61c-d27bdc1cf393"
+    },
+    {
+      "kind": "kusto-trident",
+      "clusterUri": "",
+      "name": "eh_orders-3",
+      "databaseArtifactId": "7694025b-6790-45ea-9190-35c3ab4e2ec6",
+      "database": "ab4e2ec6-35c3-9190-45ea-67907694025b",
+      "workspace": "00000000-0000-0000-0000-000000000000",
+      "id": "47b5e176-7cd9-4678-8dc2-bd79a951a212"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Stocks_Dashboard",
+      "id": "436f1fa4-5f13-418a-92a5-b66101eeed69"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "0c54d49f-82a3-4506-ad9a-803ef363dbad"
+      },
+      "text": "['Stocks'] | take 10",
+      "id": "99dcf004-0ec1-4a0b-92f4-dd1a3d087bff",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "0c54d49f-82a3-4506-ad9a-803ef363dbad"
+      },
+      "text": "Stocks\r\n| summarize Rows = count()",
+      "id": "4844fcc6-4927-4dc1-845d-b496a1ebf0e0",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "0c54d49f-82a3-4506-ad9a-803ef363dbad"
+      },
+      "text": "Stocks\r\n| where Ticker == \"HAL\"\r\n| summarize AvgClose = avg(Close) by bin(Date, 30d)\r\n| order by Date asc",
+      "id": "6c0ee5d7-9f4f-4bbe-b706-c753d6cfd7bb",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "0c54d49f-82a3-4506-ad9a-803ef363dbad"
+      },
+      "text": "Stocks\n| distinct Ticker\n| order by Ticker asc",
+      "id": "97eb1bd0-6b59-466f-8f42-45441f539df5",
+      "usedVariables": []
+    }
+  ],
+  "embeddedApps": []
+}

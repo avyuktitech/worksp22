@@ -1,0 +1,123 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "ajay-Dataflow1",
+  "queryGroups": [
+    {
+      "id": "70ad116c-db9c-4de5-b286-987338711a58",
+      "name": "Transform file from Query"
+    },
+    {
+      "id": "251d0766-f7d0-4757-b587-d89779bf3ae9",
+      "name": "Helper queries",
+      "parentId": "70ad116c-db9c-4de5-b286-987338711a58"
+    },
+    {
+      "id": "689610f6-b3e2-4daf-9412-13fe67db1bab",
+      "name": "Transform file from Query (2)",
+      "order": 1
+    },
+    {
+      "id": "e3d9ac3a-7f6b-47af-91f9-9a53a8021923",
+      "name": "Helper queries (2)",
+      "parentId": "689610f6-b3e2-4daf-9412-13fe67db1bab"
+    }
+  ],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "Customers": {
+      "queryId": "cb96093c-e530-4473-a5c9-0029bf25b9b4",
+      "queryName": "Customers",
+      "loadEnabled": false
+    },
+    "Customers1": {
+      "queryId": "0dda9df4-44ed-46c0-82be-691c9ca8927e",
+      "queryName": "Customers1",
+      "loadEnabled": false
+    },
+    "DefaultDestination": {
+      "queryId": "e654410e-78ff-4c68-8ea7-f8d95fe38a5f",
+      "queryName": "DefaultDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "Parameter": {
+      "queryId": "6a453e8b-de77-4c26-a5b6-89e4bd5fe95e",
+      "queryName": "Parameter",
+      "queryGroupId": "251d0766-f7d0-4757-b587-d89779bf3ae9",
+      "loadEnabled": false
+    },
+    "Parameter (2)": {
+      "queryId": "c4b66918-ee0f-45f6-960c-7c5b5e23215b",
+      "queryName": "Parameter (2)",
+      "queryGroupId": "e3d9ac3a-7f6b-47af-91f9-9a53a8021923",
+      "loadEnabled": false
+    },
+    "Query": {
+      "queryId": "23e05c39-145e-48e4-a802-4c7faccdfe08",
+      "queryName": "Query",
+      "loadEnabled": false
+    },
+    "SalesLT Product": {
+      "queryId": "38bc945a-2177-479b-9c44-d541eec3235d",
+      "queryName": "SalesLT Product",
+      "loadEnabled": false
+    },
+    "Sample file": {
+      "queryId": "3de656bc-2174-436f-9a9c-6b0b6b7ff87c",
+      "queryName": "Sample file",
+      "queryGroupId": "251d0766-f7d0-4757-b587-d89779bf3ae9",
+      "loadEnabled": false
+    },
+    "Sample file (2)": {
+      "queryId": "03c30508-eb36-40b0-8dea-c39b8b88d379",
+      "queryName": "Sample file (2)",
+      "queryGroupId": "e3d9ac3a-7f6b-47af-91f9-9a53a8021923",
+      "loadEnabled": false
+    },
+    "Transform Sample file": {
+      "queryId": "86c3e738-a67d-4df3-953b-4455f6287817",
+      "queryName": "Transform Sample file",
+      "queryGroupId": "70ad116c-db9c-4de5-b286-987338711a58",
+      "loadEnabled": false
+    },
+    "Transform Sample file (2)": {
+      "queryId": "3b3e9439-2792-41bb-adf9-6142550da1a4",
+      "queryName": "Transform Sample file (2)",
+      "queryGroupId": "689610f6-b3e2-4daf-9412-13fe67db1bab",
+      "loadEnabled": false
+    },
+    "Transform file": {
+      "queryId": "527a1d9e-6a45-47f9-80f1-15058ce9ca6d",
+      "queryName": "Transform file",
+      "queryGroupId": "251d0766-f7d0-4757-b587-d89779bf3ae9",
+      "loadEnabled": false
+    },
+    "Transform file (2)": {
+      "queryId": "11c576e3-040b-4d6b-968e-b04fd9a8fc0b",
+      "queryName": "Transform file (2)",
+      "queryGroupId": "e3d9ac3a-7f6b-47af-91f9-9a53a8021923",
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "ajaysqlserver2314.database.windows.net;ajaysqldb2314",
+      "kind": "SQL",
+      "connectionId": "{\"ClusterId\":\"38029030-b863-444d-b813-706afb04f3ff\",\"DatasourceId\":\"d9b486c3-c2f8-4302-99a1-b5b687fb5346\"}"
+    },
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"38029030-b863-444d-b813-706afb04f3ff\",\"DatasourceId\":\"e7ef7ae7-abca-4077-9ba6-55a018d4d046\"}"
+    },
+    {
+      "path": "https://ajaystore33313.dfs.core.windows.net/",
+      "kind": "AzureDataLakeStorage",
+      "connectionId": "{\"ClusterId\":\"38029030-b863-444d-b813-706afb04f3ff\",\"DatasourceId\":\"9698d217-6b6e-4888-b266-3f3d156b5d16\"}"
+    }
+  ],
+  "allowNativeQueries": false
+}

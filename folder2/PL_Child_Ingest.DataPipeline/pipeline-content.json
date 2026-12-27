@@ -1,0 +1,55 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "530fd485-b11d-8af2-4176-b57777223893",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "run_date": {
+              "value": "@pipeline().parameters.p_run_date",
+              "type": "string"
+            },
+            "entity": {
+              "value": "@pipeline().parameters.p_entity",
+              "type": "string"
+            },
+            "force_fail": {
+              "value": "@pipeline().parameters.p_force_fail",
+              "type": "string"
+            },
+            "pipeline_run_id": {
+              "value": "@pipeline().RunId",
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.00:30:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_Ingest",
+        "description": "NB_Ingest",
+        "dependsOn": []
+      }
+    ],
+    "parameters": {
+      "p_run_date": {
+        "type": "string",
+        "defaultValue": "2025-12-15"
+      },
+      "p_entity": {
+        "type": "string",
+        "defaultValue": "claims"
+      },
+      "p_force_fail": {
+        "type": "string",
+        "defaultValue": "false"
+      }
+    }
+  }
+}

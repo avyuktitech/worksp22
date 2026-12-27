@@ -1,0 +1,22 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "9d54f5bc-e27b-46e3-95c2-ef596fc3fc65",
+        "clusterUri": "https://trd-rm0t8fgd9wzsn2613h.z4.kusto.fabric.microsoft.com",
+        "type": "Fabric",
+        "databaseItemId": "7694025b-6790-45ea-9190-35c3ab4e2ec6"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "323ecea4-ceb0-4ec6-be88-a69ad468f75d",
+        "content": "",
+        "title": "Tab",
+        "dataSourceId": "9d54f5bc-e27b-46e3-95c2-ef596fc3fc65"
+      }
+    ],
+    "querysetType": "Embedded"
+  }
+}

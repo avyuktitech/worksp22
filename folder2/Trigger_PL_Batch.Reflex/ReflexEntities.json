@@ -1,0 +1,114 @@
+[
+  {
+    "uniqueIdentifier": "cfbd4efe-cd27-4743-9e8a-7abeee582df6",
+    "payload": {
+      "name": "LH_Insurance",
+      "description": "Container Description",
+      "type": "rthSubscriptions"
+    },
+    "type": "container-v1"
+  },
+  {
+    "uniqueIdentifier": "d86a1fce-8047-451a-a7db-c8cc67ec49a6",
+    "payload": {
+      "name": "Fabric item action",
+      "fabricItem": {
+        "itemId": "5571e50a-a8d5-86a7-4440-bdf16fbea3cd",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemType": "Pipeline"
+      },
+      "jobType": "Pipeline",
+      "parentContainer": {
+        "targetUniqueIdentifier": "cfbd4efe-cd27-4743-9e8a-7abeee582df6"
+      }
+    },
+    "type": "fabricItemAction-v1"
+  },
+  {
+    "uniqueIdentifier": "8ab24ef0-65ec-44e7-bce5-cffca7b66e3f",
+    "payload": {
+      "name": "ajay-ws-2314 event",
+      "connection": {
+        "scope": "Artifact",
+        "tenantId": "7fc74c70-f915-4253-9b29-08d7241a5e70",
+        "workspaceId": "a33981ec-faeb-4089-9386-d4618c761c45",
+        "artifactId": "73c1d488-2ea0-4683-a652-e46d75af2bc2",
+        "eventGroupType": "Microsoft.Fabric.OneLakeEvents"
+      },
+      "filterSettings": {
+        "eventTypes": [
+          {
+            "name": "Microsoft.Fabric.OneLake.FileDeleted"
+          },
+          {
+            "name": "Microsoft.Fabric.OneLake.FileRenamed"
+          },
+          {
+            "name": "Microsoft.Fabric.OneLake.FolderCreated"
+          },
+          {
+            "name": "Microsoft.Fabric.OneLake.FolderDeleted"
+          },
+          {
+            "name": "Microsoft.Fabric.OneLake.FolderRenamed"
+          },
+          {
+            "name": "Microsoft.Fabric.OneLake.FileCreated"
+          }
+        ],
+        "filters": [
+          {
+            "values": [
+              "/Files/inbox"
+            ],
+            "operatorType": "StringContains",
+            "key": "subject"
+          },
+          {
+            "values": [
+              "/Files/inbox"
+            ],
+            "operatorType": "StringBeginsWith",
+            "key": "subject"
+          }
+        ]
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "cfbd4efe-cd27-4743-9e8a-7abeee582df6"
+      }
+    },
+    "type": "realTimeHubSource-v1"
+  },
+  {
+    "uniqueIdentifier": "3a9c99fd-a289-4efe-8a1a-3a9fba829343",
+    "payload": {
+      "name": "ajay-ws-2314 event",
+      "parentContainer": {
+        "targetUniqueIdentifier": "cfbd4efe-cd27-4743-9e8a-7abeee582df6"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"52c24f18-09b4-4c69-934e-67225102a6b6\",\"name\":\"SourceEventStep\",\"rows\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"8ab24ef0-65ec-44e7-bce5-cffca7b66e3f\"}],\"kind\":\"SourceReference\",\"name\":\"SourceSelector\"}]}],\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "9c7fc739-0b80-46bc-971e-ebff7675329c",
+    "payload": {
+      "name": "Set_alert",
+      "parentContainer": {
+        "targetUniqueIdentifier": "cfbd4efe-cd27-4743-9e8a-7abeee582df6"
+      },
+      "definition": {
+        "type": "Rule",
+        "instance": "{\"templateId\":\"EventTrigger\",\"templateVersion\":\"1.3.1\",\"steps\":[{\"name\":\"FieldsDefaultsStep\",\"id\":\"db24cfae-e026-4098-b262-84c6342fbead\",\"rows\":[{\"name\":\"EventSelector\",\"kind\":\"Event\",\"arguments\":[{\"kind\":\"EventReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"3a9c99fd-a289-4efe-8a1a-3a9fba829343\"}],\"name\":\"event\"}]}]},{\"name\":\"EventDetectStep\",\"id\":\"1becdc72-02f7-43df-aa9e-a6184ba824eb\",\"rows\":[{\"name\":\"OnEveryValue\",\"kind\":\"OnEveryValue\",\"arguments\":[]}]},{\"name\":\"ActStep\",\"id\":\"2c3af93d-9838-4832-bd36-0ec188ee93d9\",\"rows\":[{\"name\":\"FabricItemBinding\",\"kind\":\"FabricItemInvocation\",\"arguments\":[{\"name\":\"workspaceId\",\"type\":\"string\",\"value\":\"00000000-0000-0000-0000-000000000000\"},{\"name\":\"itemId\",\"type\":\"string\",\"value\":\"5571e50a-a8d5-86a7-4440-bdf16fbea3cd\"},{\"name\":\"itemType\",\"type\":\"string\",\"value\":\"Pipeline\"},{\"name\":\"jobType\",\"type\":\"string\",\"value\":\"Pipeline\"},{\"name\":\"fabricJobConnectionDocumentId\",\"type\":\"string\",\"value\":\"d86a1fce-8047-451a-a7db-c8cc67ec49a6\"},{\"name\":\"parameters\",\"type\":\"array\",\"values\":[{\"kind\":\"FabricItemParameter\",\"type\":\"complex\",\"arguments\":[{\"name\":\"parameterName\",\"type\":\"string\",\"value\":\"Type\"},{\"name\":\"parameterValue\",\"type\":\"complexArray\",\"values\":[{\"kind\":\"EventFieldReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"___type\"}]}]},{\"name\":\"parameterType\",\"type\":\"string\",\"value\":\"String\"}]},{\"kind\":\"FabricItemParameter\",\"type\":\"complex\",\"arguments\":[{\"name\":\"parameterName\",\"type\":\"string\",\"value\":\"Subject\"},{\"name\":\"parameterValue\",\"type\":\"complexArray\",\"values\":[{\"kind\":\"EventFieldReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"___subject\"}]}]},{\"name\":\"parameterType\",\"type\":\"string\",\"value\":\"String\"}]},{\"kind\":\"FabricItemParameter\",\"type\":\"complex\",\"arguments\":[{\"name\":\"parameterName\",\"type\":\"string\",\"value\":\"Source\"},{\"name\":\"parameterValue\",\"type\":\"complexArray\",\"values\":[{\"kind\":\"EventFieldReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"___source\"}]}]},{\"name\":\"parameterType\",\"type\":\"string\",\"value\":\"String\"}]}]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[]}]}]}]}",
+        "settings": {
+          "shouldRun": true,
+          "shouldApplyRuleOnUpdate": false
+        }
+      }
+    },
+    "type": "timeSeriesView-v1"
+  }
+]

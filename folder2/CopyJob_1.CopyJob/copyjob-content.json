@@ -1,0 +1,67 @@
+{
+  "properties": {
+    "jobMode": "Batch",
+    "source": {
+      "type": "DelimitedText",
+      "connectionSettings": {
+        "type": "AzureBlobFS",
+        "externalReferences": {
+          "connection": "9698d217-6b6e-4888-b266-3f3d156b5d16"
+        }
+      }
+    },
+    "destination": {
+      "type": "DataWarehouseTable",
+      "connectionSettings": {
+        "type": "DataWarehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "f8612c79-dc33-a415-47d5-f4582a155c90",
+          "endPoint": "obgmo7yv7fjufgzjbdlsigs6oa-5satti7l7keube4g2rqyy5q4iu.datawarehouse.fabric.microsoft.com"
+        },
+        "externalReferences": {
+          "connection": "af9c23dd-e6c6-464a-9b36-bc371ea64a6d"
+        }
+      }
+    },
+    "policy": {
+      "timeout": "0.12:00:00",
+      "retry": 0
+    }
+  },
+  "activities": [
+    {
+      "id": "27bfb0a1-67fa-423b-82c5-49cee008ef6a",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "AzureBlobFSLocation",
+              "fileSystem": "ajayblob23144"
+            },
+            "columnDelimiter": ",",
+            "rowDelimiter": "\n",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "multiline": true,
+            "quoteChar": "\""
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {}
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "ajayblob23144"
+          }
+        },
+        "enableStaging": false
+      }
+    }
+  ]
+}

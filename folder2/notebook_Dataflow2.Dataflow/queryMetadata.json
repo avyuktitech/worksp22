@@ -1,0 +1,30 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "notebook_Dataflow2",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "DefaultDestination": {
+      "queryId": "885baae4-127b-44be-9813-6903f63bd1cb",
+      "queryName": "DefaultDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "SalesLT Product": {
+      "queryId": "840d4424-4e8e-4b1d-9a56-8173151c6156",
+      "queryName": "SalesLT Product",
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"38029030-b863-444d-b813-706afb04f3ff\",\"DatasourceId\":\"e7ef7ae7-abca-4077-9ba6-55a018d4d046\"}"
+    }
+  ],
+  "allowNativeQueries": false
+}

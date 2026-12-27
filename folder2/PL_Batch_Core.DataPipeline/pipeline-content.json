@@ -1,0 +1,286 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "batchCount": 3,
+          "items": {
+            "value": "@pipeline().parameters.p_entities",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "ExecutePipeline",
+              "typeProperties": {
+                "pipeline": {
+                  "referenceName": "ced46a4b-6cd8-88a0-46d1-c03f15e492c1",
+                  "type": "PipelineReference"
+                },
+                "parameters": {
+                  "p_run_date": {
+                    "value": "@pipeline().parameters.p_run_date",
+                    "type": "Expression"
+                  },
+                  "p_entity": {
+                    "value": "@item()",
+                    "type": "Expression"
+                  },
+                  "p_force_fail": {
+                    "value": "@if(equals(item(), pipeline().parameters.p_fail_entity), 'true', 'false')",
+                    "type": "Expression"
+                  }
+                },
+                "waitOnCompletion": true
+              },
+              "policy": {
+                "secureInput": false
+              },
+              "name": "Invoke_Child_Ingest",
+              "description": "Invoke_Child_Ingest",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "ForEach_Entity",
+        "description": "ForEach_Entity",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "2f2a493e-0a8a-9cf6-468d-119ed91b789f",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "run_date": {
+              "value": {
+                "value": "@pipeline().parameters.p_run_date",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "max_reject_pct": {
+              "value": {
+                "value": "20",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "pipeline_run_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_Transform",
+        "description": "NB_Transform",
+        "dependsOn": [
+          {
+            "activity": "ForEach_Entity",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[usp_Load_FactClaim]",
+          "storedProcedureParameters": {
+            "PipelineRunID": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "RunDate": {
+              "value": {
+                "value": "@pipeline().parameters.p_run_date",
+                "type": "Expression"
+              },
+              "type": "DateTime"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "WH_Insurance",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "70e0a580-1d68-805f-4c8d-408d3bd0387d",
+              "endpoint": "obgmo7yv7fjufgzjbdlsigs6oa-5satti7l7keube4g2rqyy5q4iu.datawarehouse.fabric.microsoft.com",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 120,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "SP_Load_FactClaim",
+        "description": "SP_Load_FactClaim",
+        "dependsOn": [
+          {
+            "activity": "NB_Transform",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SetVariable",
+        "typeProperties": {
+          "variableName": "v_summary",
+          "value": {
+            "value": "@activity('NB_Transform').output.result.exitValue",
+            "type": "Expression"
+          }
+        },
+        "policy": {
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Set_Summary",
+        "description": "Set_Summary",
+        "dependsOn": [
+          {
+            "activity": "NB_Transform",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "IfCondition",
+        "typeProperties": {
+          "expression": {
+            "value": "@greater(json(activity('NB_Transform').output.result.exitValue).rejected, 0)",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "type": "SetVariable",
+              "typeProperties": {
+                "variableName": "v_alert",
+                "value": {
+                  "value": "Rejected claims found - check silver_claims_rejects",
+                  "type": "Expression"
+                }
+              },
+              "policy": {
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Set_Alert",
+              "description": "Set_Alert",
+              "dependsOn": []
+            }
+          ],
+          "ifFalseActivities": []
+        },
+        "name": "If_Rejected",
+        "description": "If_Rejected",
+        "dependsOn": [
+          {
+            "activity": "Set_Summary",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Fail",
+        "typeProperties": {
+          "message": "@concat('Ingest failed. Test entity: ', pipeline().parameters.p_fail_entity)",
+          "errorCode": {
+            "value": "500",
+            "type": "Expression"
+          }
+        },
+        "name": "Fail_Ingest",
+        "description": "Fail_Ingest",
+        "dependsOn": [
+          {
+            "activity": "ForEach_Entity",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Office365Email",
+        "typeProperties": {
+          "body": "<p>Hi, this is \"Pipeline-Email_Alert\"</p>",
+          "to": "user25@shrestanitech.com",
+          "subject": "Pipeline-Email_Alert"
+        },
+        "externalReferences": {
+          "connection": "bd2ac7cc-db99-4e31-bb60-18d97aa81471"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Email_Alert",
+        "description": "Email_Alert",
+        "dependsOn": [
+          {
+            "activity": "ForEach_Entity",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "p_run_date": {
+        "type": "string",
+        "defaultValue": "2025-12-15"
+      },
+      "p_entities": {
+        "type": "array",
+        "defaultValue": [
+          "policies",
+          "claims",
+          "payments"
+        ]
+      },
+      "p_fail_entity": {
+        "type": "string",
+        "defaultValue": "none"
+      }
+    },
+    "variables": {
+      "v_summary": {
+        "type": "String"
+      },
+      "v_alert": {
+        "type": "String"
+      }
+    }
+  }
+}

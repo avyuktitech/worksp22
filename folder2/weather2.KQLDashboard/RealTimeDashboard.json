@@ -1,0 +1,83 @@
+{
+  "schema_version": 93,
+  "flavor": "RTDashboard_Regular",
+  "changeDetection": {
+    "kind": "liveUpdates",
+    "minRefreshRate": "30s",
+    "fallbackRefreshRate": "1m",
+    "minRefreshRate_V2": "30s",
+    "minRefreshRate_V3": "30s"
+  },
+  "tiles": [
+    {
+      "id": "19bfe4cf-ca8d-4395-92bb-0aa5f27401d8",
+      "title": "New Tile",
+      "visualType": "table",
+      "pageId": "2e6ff186-4743-44cb-a5bc-36fabc7dfdfe",
+      "layout": {
+        "width": 9,
+        "height": 7,
+        "x": 0,
+        "y": 0
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "d59ab52e-55fc-4d71-8034-49680427c992"
+      },
+      "visualOptions": {
+        "selectedDataOnLoad": {
+          "all": true,
+          "limit": 10
+        }
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "d47f0acd-f9ec-42bd-b387-9f7b9b7669ac",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "8ada08ce-4d72-40ce-879c-bbf5c2105162",
+      "kind": "kusto-trident",
+      "name": "weatherdb",
+      "clusterUri": "",
+      "databaseArtifactId": "007105fc-a350-4f21-8f76-6bd79abd4a63",
+      "database": "9abd4a63-6bd7-8f76-4f21-a350007105fc",
+      "workspace": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Page 1",
+      "id": "2e6ff186-4743-44cb-a5bc-36fabc7dfdfe"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "8ada08ce-4d72-40ce-879c-bbf5c2105162"
+      },
+      "text": "// Use 'take' to view a sample number of records in the table and check the data.\nweatherapi2\n| take 100\n",
+      "id": "d59ab52e-55fc-4d71-8034-49680427c992",
+      "usedVariables": []
+    }
+  ],
+  "embeddedApps": []
+}
